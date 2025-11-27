@@ -1,0 +1,507 @@
+html {
+    scroll-behavior: smooth; /* تمرير ناعم */
+}
+
+body {
+    margin: 0;
+    font-family: "Cairo", sans-serif;
+    color: black;
+    background-color: #fff;
+}
+
+/* ===== الشريط العلوي ===== */
+header {
+    background-color: #fff;
+    color: black;
+    padding: 40px 0;
+    text-align: center;
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+    border-bottom: 1px solid #ddd;
+}
+
+.logo {
+    position: absolute;
+    right: 60px; /* يمكن تعديلها حسب الحاجة */
+    top: 10px;
+    height: 500px; /* ← حجم أكبر قليلاً */
+    max-height: 90%; /* يمنعها من الخروج من الشريط */
+    object-fit: contain; /* يحافظ على تناسب الصورة */
+}
+
+nav a {
+    color: black;
+    text-decoration: none;
+    padding: 14px 20px;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+nav a:hover {
+    color: #d4af37; /* ذهبي */
+}
+
+/* ===== الأقسام ===== */
+.section {
+    padding: 120px 20px;
+    min-height: 100vh;
+    text-align: center;
+}
+
+.section:nth-child(even) {
+    background-color: #f9f9f9;
+}
+
+/* ===== الشريط السفلي ===== */
+footer {
+    background-color: white;
+    color: black;
+    text-align: center;
+    padding: 10px;
+    border-top: 1px solid #ddd;
+}
+
+.footer-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.social-icons a {
+    font-size: 22px;
+    margin: 0 10px;
+    transition: transform 0.2s ease, color 0.3s ease;
+}
+
+.social-icons a.whatsapp { color: #25D366; }
+.social-icons a.facebook { color: #1877F2; }
+.social-icons a.instagram { color: #E4405F; }
+
+.social-icons a:hover {
+    transform: scale(1.2);
+    color: #d4af37 !important;
+}
+
+/* ===== خلفية الصفحة الرئيسية ===== */
+.home-section {
+    background-size: cover;
+    background-position: center;
+    animation: changeBackground 30s infinite;
+    position: relative;
+    height: 80vh; /* ← يمكن تعديلها 70vh أو 90vh حسب رغبتك */
+    background-repeat: no-repeat;
+    transition: opacity 1.5s ease-in-out;
+    opacity: 1;
+}
+
+/* تظليل خفيف فوق الصورة */
+.overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.45);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+.overlay h1 {
+    font-size: 2.5em;
+    color: #d4af37; /* ذهبي */
+    margin-bottom: 20px;
+}
+
+.overlay p {
+    font-size: 1.2em;
+}
+
+/* ===== تبديل الصور تلقائيًا بسلاسة ===== */
+body {
+    height: 100vh;
+    margin: 0;
+    background-size: cover;
+    background-position: center;
+    animation: changeBackground 9s infinite;
+}
+
+@keyframes changeBackground {
+    0% {
+        background-image: url("images/back.jpg");
+    }
+    25% {
+        background-image: url("images/p.jpg");
+    }
+    50% {
+        background-image: url("images/p1.jpg");
+    }
+    75% {
+        background-image: url("images/12.jpeg");
+    }
+    100% {
+        background-image: url("images/back.jpg");
+    }
+}
+/* ===== قسم من نحن ===== */
+.about-section {
+    background-image: url("images/about-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: white;
+    height: 80vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.about-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    background-color: rgba(0, 0, 0, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.about-content {
+    max-width: 800px;
+    padding: 20px;
+}
+
+.about-content h2 {
+    font-size: 2.5em;
+    color: #d4af37; /* ذهبي */
+    margin-bottom: 20px;
+}
+
+.about-content p {
+    font-size: 1.1em;
+    line-height: 1.8;
+}
+/* ===== قسم خدماتنا مع خلفية ===== */
+.services-section {
+    background-image: url("images/13.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: white;
+    height: auto;
+    padding: 100px 20px;
+}
+
+.services-overlay {
+    position: absolute;   /* مهم */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;         /* الآن يغطي كامل parent */
+    background-color: rgba(0, 0, 0, 0.55);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.services-section h2 {
+    font-size: 2.5em;
+    color: #d4af37; /* ذهبي */
+    margin-bottom: 50px;
+    text-align: center;
+}
+
+.services-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+.service-card {
+    background-color: rgba(255, 255, 255, 0.1); /* نصف شفافة */
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    width: 300px;
+    padding: 30px 20px;
+    text-align: center;
+    transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+    backdrop-filter: blur(5px);
+}
+
+.service-card i {
+    font-size: 50px;
+    color: #d4af37;
+    margin-bottom: 20px;
+}
+
+.service-card h3 {
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.service-card p {
+    color: #f0f0f0;
+    font-size: 1em;
+    line-height: 1.6;
+}
+
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+    background-color: rgba(255, 255, 255, 0.15);
+}
+/* ===== تنسيق قسم تواصل معنا ===== */
+
+.contact-section {
+  background-image: url("images/contact.jpg");
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    color: white;
+    height: auto;
+    padding: 100px 20px;
+}
+/* طبقة التظليل الأسود فوق الخلفية */
+.contact-section::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5); /* تظليل أسود غامق */
+  z-index: 0;
+}
+
+/* لضمان أن النصوص فوق التظليل */
+.contact-section * {
+  position: relative;
+  z-index: 1;
+}
+
+.contact-section h2 {
+    font-size: 2.5em;
+    color: #d4af37; /* ذهبي */
+    margin-bottom: 20px;
+}
+
+.contact-section p {
+  font-size: 18px;
+  margin-bottom: 30px;
+}
+
+/* الحاوية الأساسية */
+.contact-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.contact-info-map {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+  align-items: flex-start;
+  width: 90%;
+  max-width: 1100px;
+  gap: 40px;
+  margin: 0 auto;
+}
+
+/* النصوص على اليمين */
+.contact-info {
+  width: 40%;
+  text-align: right;
+}
+
+.contact-info p {
+  margin: 10px 0;
+  font-size: 18px;
+}
+
+.contact-info i {
+  color: #ffd700;
+  margin-left: 8px;
+}
+
+/* الخريطة على اليسار */
+.contact-map {
+  width: 55%;
+}
+
+.contact-map iframe {
+  width: 100%;
+  height: 320px;
+  border: none;
+  border-radius: 10px;
+}
+
+/* أيقونات السوشيال */
+.social-icons {
+  margin-top: 20px;
+  text-align: right;
+}
+
+.social-icons a {
+  margin: 0 8px;
+  font-size: 22px;
+  color: #fff;
+  transition: 0.3s;
+}
+
+.social-icons a:hover {
+  color: #ffd700;
+}
+
+/* ===== تصميم متجاوب للجوال ===== */
+@media (max-width: 768px) {
+  .contact-info-map {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .contact-info,
+  .contact-map {
+    width: 100%;
+    text-align: center;
+  }
+
+  .social-icons {
+    text-align: center;
+  }
+}
+/* ===== تحسين التناسق للجوال ===== */
+@media (max-width: 992px) {
+  /* الشريط العلوي */
+  header {
+    padding: 20px 10px;
+  }
+
+  .logo {
+    position: static;
+    height: 80px;
+    margin-bottom: 10px;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+  }
+
+  nav a {
+    display: inline-block;
+    padding: 10px 14px;
+    font-size: 16px;
+  }
+
+  /* الصفحة الرئيسية */
+  .overlay h1 {
+    font-size: 1.8em;
+  }
+
+  .overlay p {
+    font-size: 1em;
+  }
+
+  /* من نحن */
+  .about-content h2 {
+    font-size: 1.8em;
+  }
+
+  .about-content p {
+    font-size: 1em;
+  }
+
+  /* الخدمات */
+  .services-container {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .service-card {
+    width: 90%;
+  }
+
+  /* تواصل معنا */
+  .contact-section {
+    padding: 60px 15px;
+  }
+
+  .contact-info-map {
+    flex-direction: column;
+    gap: 30px;
+    width: 100%;
+  }
+
+  .contact-info,
+  .contact-map {
+    width: 100%;
+    text-align: center;
+  }
+
+  .contact-info p {
+    font-size: 16px;
+  }
+
+  .contact-map iframe {
+    height: 250px;
+  }
+
+  /* الشريط السفلي */
+  .footer-container {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-container p {
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* تحسين إضافي للشاشات الصغيرة جداً */
+  .overlay h1 {
+    font-size: 1.4em;
+  }
+
+  .overlay p {
+    font-size: 0.9em;
+  }
+
+  nav a {
+    font-size: 14px;
+    padding: 8px 10px;
+  }
+
+  .service-card i {
+    font-size: 40px;
+  }
+
+  .service-card h3 {
+    font-size: 1.2em;
+  }
+
+  .contact-section h2 {
+    font-size: 2em;
+  }
+}
