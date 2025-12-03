@@ -139,14 +139,8 @@ body {
     0% {
         background-image: url("images/back.jpg");
     }
-    25% {
-        background-image: url("images/p.jpg");
-    }
     50% {
         background-image: url("images/p1.jpg");
-    }
-    75% {
-        background-image: url("images/12.jpeg");
     }
     100% {
         background-image: url("images/back.jpg");
@@ -504,4 +498,5 @@ body {
   .contact-section h2 {
     font-size: 2em;
   }
+
 }
